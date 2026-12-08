@@ -17,4 +17,16 @@
   <td>{{ api_call_buttons.office_ceiling_lights_toggle() }}</td>
   <td>{{ modal_buttons.three_d_printer_toggle() }}</td>
 </tr>
+<tr>
+  <td colspan="1">
+    <button class="image-button weather-icon" type="button" id="weather-icon-button">
+      <img src="/static/ios/weather.png" alt="Weather Icon" class="weather-icon-image" />
+    </button>
+  </td>
+  <td colspan="3">
+    <!-- Empty space for other buttons -->
+  </td>
+</tr>
 {% endblock %}
+
+<script src="{{ url_for('static', filename='scripts/weather_icon_handler.js') }}"></script>
