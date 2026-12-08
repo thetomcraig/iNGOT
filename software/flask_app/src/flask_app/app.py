@@ -1,10 +1,20 @@
+import json
+import os
 import requests
 import logging
 import time
-from flask import render_template, request, g
+from flask import render_template, request, g, jsonify
 from .flask_base import app
 from .ha_routes import *
-from .helpers import get_all_states, get_outside_temperature, calculate_plants, ENV_VARS
+from .helpers import (
+    get_all_states,
+    get_outside_temperature,
+    get_current_weather_code,
+    calculate_plants,
+    ENV_VARS,
+)
+
+WEATHER_ICON_MAPPING_PATH = os.path.join(os.path.dirname(__file__), "weather_icon_mapping.json")
 
 # Configure logging to file
 logging.basicConfig(
@@ -100,6 +110,24 @@ def office_1136x640():
 @app.route("/spouse_office")
 def spouse_office():
     return render_template("rooms/spouse_office.html")
+
+@app.route("/api/weather")
+def current_weather():
+    code = get_current_weather_code()
+    if code is None:
+        app.logger.error("Unable to fetch current weather code from Open-Meteo")
+        return jsonify({"code": None}), 502
+    return jsonify({"code": code})
+
+@app.route("/api/weather_icon_mapping")
+def weather_icon_mapping():
+    try:
+        with open(WEATHER_ICON_MAPPING_PATH, "r") as f:
+            mapping = json.load(f)
+    except (IOError, ValueError):
+        app.logger.exception("Unable to load weather icon mapping file")
+        return jsonify({}), 500
+    return jsonify(mapping)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001)

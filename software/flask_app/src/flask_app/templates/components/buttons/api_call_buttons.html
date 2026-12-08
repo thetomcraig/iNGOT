@@ -1,6 +1,17 @@
 {% from "components/buttons/base_api_call_button.html" import api_call_button %}
 {% from "components/modal.html" import confirmation_modal %}
 
+{% macro weather_icon() %}
+<button class="image-button" type="button">
+  <img
+    id="weather-icon"
+    class="weather-icon-image"
+    alt="Weather Icon"
+  >
+  <span class="icon-label">Weather</span>
+</button>
+{% endmacro %}
+
 {% macro living_room_light() %}
 {{ api_call_button(
   "/living_room_toggle",

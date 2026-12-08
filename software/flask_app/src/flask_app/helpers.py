@@ -68,6 +68,31 @@ def get_outside_temperature():
         # Return None if there's any error in fetching or parsing data
         return None
 
+def get_current_weather_code():
+    """
+    Fetch the current WMO weather code from Open-Meteo API for Los Angeles area.
+
+    Returns:
+        int: Current weather code, or None if the request fails.
+    """
+    try:
+        url = "https://api.open-meteo.com/v1/forecast"
+        params = {
+            "latitude": 34.17,
+            "longitude": -118.26,
+            "current": "weather_code",
+            "timezone": "auto"
+        }
+
+        response = requests.get(url, params=params)
+        response.raise_for_status()
+
+        return int(response.json()["current"]["weather_code"])
+
+    except (requests.RequestException, KeyError, ValueError):
+        # Return None if there's any error in fetching or parsing data
+        return None
+
 def calculate_plants(ha_states):
     plant_entities = ["sensor.inside_soil_soil_moisture"]
     entity_to_state = {entity: ha_states.get(entity) for entity in plant_entities}
